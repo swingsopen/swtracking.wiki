@@ -252,7 +252,7 @@ This event description consists of a section with information about the event it
 
 The viewer will do track requests for each track in the current event.
 
-** Usage **
+**Usage**
 
 `host.url/trackpoints?trackid=<trackId>&begin=1282834064`
 
