@@ -16,7 +16,10 @@ This command is used to get information about a given tracking event
 The request should return a JSON document describing the event, structured
 like in the example below.
 
-    {
+This event description consists of a section with information about the event itself, as well as a list of track descriptions describing each track, typically one for each tracked pilot.
+
+```javascript
+{
     /** Name of the event/competition
       * @type String
       */
@@ -239,6 +242,7 @@ like in the example below.
             ]
         }
     ]
-    }
+}
+```
 
 
