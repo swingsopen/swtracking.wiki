@@ -3,6 +3,7 @@ Overview
 The Silent Wings tracking protocol is a simple HTTP-based protocol where the client can request new tracking data from the server at fixed intervals. The client can also request information about the pilots and task for a competition.
 
  * [Event](#event-command)
+ * [Trackpoints](#trackpoints-command)
 
 
 Commands
@@ -247,4 +248,164 @@ This event description consists of a section with information about the event it
 }
 ```
 
+### `trackpoint` command
+
+The viewer will do track requests for each track in the current event.
+
+** Usage **
+
+`host.url/trackpoints?trackid=<trackId>&begin=1282834064`
+
+  * `trackid` is the unique track ID given for each track in an event.
+  * `begin` is optional and indicates that each trackpoint returned must have
+     a timestamp equal or newer than the begin value. All timestamps are
+     Unix Time in seconds.
+  
+When the viewer has received some track points, it will only request
+points that have a timestamp newer than what has received earlier to avoid downloading the same data repeatedly.
+
+If "begin" is omitted then it should be considered as zero, meaning sending all available track points.
+
+The viewer will ignore any trackpoints that it has already received.
+
+The trackpoint request should return JSON like in the example below.
+
+```javascript
+{
+    /** The track ID which much match the trackID in the URL request.
+      * @type Integer
+      */
+    "trackId": 1,
+
+    /** Live data indicator
+      * @type Bool
+      * If the track still is ongoing (live), this value must be set to true.
+      * The viewer will then continue to request new trackpoints
+      * at some interval (normally every 15 seconds or more).
+      * Once the track is known to be complete, the value should be set to
+      * false. This will prevent the viewer from unnecessary polling, and is
+      * especially useful for archived events.
+      */
+    "live": false,
+
+    /** Event revision.
+      * @type Integer
+      * Should match the most recent event revision.
+      * If the viewer finds a higher value here than the value previously
+      * received from the event description, it will trigger requesting
+      * the event descrption again, to update whatever did change.
+      * Most common use case is probably when the start time is delayed.
+      */
+    "eventRevision": 1,
+
+    /** Array of trackpoints
+      * @type Array of objects
+      *
+      * Note that since these arrays may become quite large, the variable
+      * names have been kept as short as possible to save some
+      * bandwidth.
+      *
+      * The array must be sorted on timestamps in increasing order.
+      */
+    "track": [
+        {
+            /** Timestamp in Unix Time seconds
+              * @type Double
+              */
+            "t": 1282834064,
+
+            /** Latitude in degrees (n is short for "north", use negative values for south)
+              * @type Double
+              */
+            "n": 46.529349994659427,
+            /** Longitude in degrees (e is short for "east", use negative values for west)
+              * @type Double
+              */
+            "e": 9.8795000076293942,
+            /** Altitude in meters
+              * @type Double
+              */
+            "a": 1640.52
+        },
+        {
+            "a": 1640,
+            "e": 9.8794833501180008,
+            "n": 46.529349994659427,
+            "t": 1282834065
+        },
+        {
+            "a": 1640,
+            "e": 9.8794833501180008,
+            "n": 46.529349994659427,
+            "t": 1282834066
+        },
+        {
+            "a": 1640,
+            "e": 9.8794666926066075,
+            "n": 46.529349994659427,
+            "t": 1282834067
+        },
+        {
+            "a": 1640,
+            "e": 9.8794499715169266,
+            "n": 46.529349994659427,
+            "t": 1282834068
+        },
+        {
+            "a": 1640,
+            "e": 9.8794333140055333,
+            "n": 46.529349994659427,
+            "t": 1282834069
+        },
+        {
+            "a": 1640,
+            "e": 9.8794166564941399,
+            "n": 46.529349994659427,
+            "t": 1282834070
+        },
+        {
+            "a": 1640,
+            "e": 9.8793999989827466,
+            "n": 46.529349994659427,
+            "t": 1282834071
+        },
+        {
+            "a": 1641,
+            "e": 9.879383341471355,
+            "n": 46.529349994659427,
+            "t": 1282834072
+        },
+        {
+            "a": 1641,
+            "e": 9.8793666839599616,
+            "n": 46.529349994659427,
+            "t": 1282834073
+        },
+        {
+            "a": 1640,
+            "e": 9.8793500264485683,
+            "n": 46.529333337148032,
+            "t": 1282834074
+        },
+        {
+            "a": 1641,
+            "e": 9.8793333053588874,
+            "n": 46.529333337148032,
+            "t": 1282834075
+        },
+        {
+            "a": 1641,
+            "e": 9.8793333053588874,
+            "n": 46.529333337148032,
+            "t": 1282834076
+        },
+        {
+            "a": 1641,
+            "e": 9.8793166478474941,
+            "n": 46.529333337148032,
+            "t": 1282834077
+        }
+    ]
+}
+```
 
