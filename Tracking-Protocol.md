@@ -2,6 +2,8 @@ Overview
 --------
 The Silent Wings tracking protocol is a simple HTTP-based protocol where the client can request new tracking data from the server at fixed intervals. The client can also request information about the pilots and task for a competition.
 
+ * [Event](#Event-command)
+
 
 Commands
 --------
