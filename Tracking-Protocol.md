@@ -248,7 +248,7 @@ This event description consists of a section with information about the event it
 }
 ```
 
-### `trackpoint` command
+### `trackpoints` command
 
 The viewer will do track requests for each track in the current event.
 
