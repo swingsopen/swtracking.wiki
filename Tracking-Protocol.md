@@ -12,7 +12,11 @@ This command is used to get information about a given tracking event
 **Usage**
 `host.url/event?eventid=<eventId>`
 
-{
+`eventId` is an unique integer ID. An event is defined as a single competition day.
+The request should return a JSON document describing the event, structured
+like in the example below.
+
+    {
     /** Name of the event/competition
       * @type String
       */
@@ -235,6 +239,6 @@ This command is used to get information about a given tracking event
             ]
         }
     ]
-}
+    }
 
 
