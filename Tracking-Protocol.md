@@ -6,7 +6,6 @@ The Silent Wings tracking protocol is a simple HTTP-based protocol where the cli
  * [Event](#event-command)
  * [Trackpoints](#trackpoints-command)
 
-
 Commands
 --------
 
@@ -318,6 +317,11 @@ This event description consists of a section with information about the event it
 ### `trackpoints` command
 
 The viewer will do track requests for each track in the current event.
+
+The reason we have chosen to do separate requests for each single track is because during a live
+event, some trackers tend to get lost for some period of time, before coming back again. As the viewer only
+requests fixpoints for timestamps more recent than the last points that were received, the requests need to 
+be kept separate. 
 
 **Usage**
 
