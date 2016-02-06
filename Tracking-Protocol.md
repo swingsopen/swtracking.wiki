@@ -2,12 +2,79 @@ Overview
 --------
 The Silent Wings tracking protocol is a simple HTTP-based protocol where the client can request new tracking data from the server at fixed intervals. The client can also request information about the pilots and task for a competition.
 
+ * [Competitions](#competitions-command)
  * [Event](#event-command)
  * [Trackpoints](#trackpoints-command)
 
 
 Commands
 --------
+
+### `competitions` command ###
+This command is used to get a list of the available competitions on the server. 
+The Viewer application will call this when the user opens the competitions browser. When a competition
+is selected, the Viewer will use the Event command to get more detailed information for a selected event. 
+
+**Usage**
+`host.url/competitions`
+
+The list of competitions should be presented as a JSON-array as in the example below. 
+
+```javascript
+[
+    {
+        /** Name of the competition 
+          * @type String 
+          */
+        "name": "NewCompetition",
+        /** Description of the competition
+          * @type String 
+          */
+        "description": "A new competition",
+        /** Optional: Url to a banner image that might be displayed in the viewer
+          * @type String
+          * Optimal resolutions tbd
+          */
+        "bannnerUrl": "",
+
+        /** A list of the events (competition days, normally) 
+          * @type Array of objects
+          */
+        "events": [
+            {
+                /** Event id. 
+                  * @type Integer
+                  */ 
+                "id": 1,
+                /** Task start time
+                  * @type Integer
+                  * Format is Unix Time (seconds).
+                  */
+                "startOpenTs": 1420286400
+            },
+            {
+                "id": 2,
+                "startOpenTs": 1420286400 
+            }
+        ]
+    }, 
+    {
+        "name": "MoreComp",
+        "description": "Another competition",
+        "bannnerUrl": "",
+        "events": [
+            {
+                "id": 3,
+                "startOpenTs": 1420286400
+            },
+            {
+                "id": 4,
+                "startOpenTs": 1420286400 
+            }
+        ]
+    }
+]
+```
 
 ### `event` command ###
 This command is used to get information about a given tracking event
@@ -408,4 +475,3 @@ The trackpoint request should return JSON like in the example below.
     ]
 }
 ```
-
