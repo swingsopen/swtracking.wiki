@@ -192,7 +192,7 @@ This event description consists of a section with information about the event it
                   * "Enter", "Exit"
                   * Optional, mostly relevant for paragliding competitions.
                   * Default is "Enter" except for type "Start" where it is exit
-                  * Ignored when observationZone = "Line"n the correct order.
+                  * Ignored when observationZone = "Line"
           * @type Array
                   */
                 "trigger": "Exit",
