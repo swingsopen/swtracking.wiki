@@ -2,31 +2,34 @@ Overview
 --------
 The Silent Wings tracking protocol is a simple HTTP-based protocol where the client can request new tracking data from the server at fixed intervals. The client can also request information about the pilots and task for a competition.
 
- * [Competitions](#competitions-command)
+ * [EventGroups](#eventgroups-command)
  * [Event](#event-command)
  * [Trackpoints](#trackpoints-command)
 
 Commands
 --------
 
-### `competitions` command ###
-This command is used to get a list of the available competitions on the server. 
-The Viewer application will call this when the user opens the competitions browser. When a competition
+### `eventgroups` command ###
+This command is used to get a list of the available groups of events on the server.
+
+An "Event group" can for example be used to represent a competition, where each competition day is an event. 
+ 
+The Viewer application will call this when the user opens the events browser. When an event group
 is selected, the Viewer will use the Event command to get more detailed information for a selected event. 
 
 **Usage**
-`host.url/competitions`
+`host.url/eventgroups`
 
-The list of competitions should be presented as a JSON-array as in the example below. 
+The list of event groups should be presented as a JSON-array as in the example below. 
 
 ```javascript
 [
     {
-        /** Name of the competition 
+        /** Name of the event group 
           * @type String 
           */
         "name": "NewCompetition",
-        /** Description of the competition
+        /** Description of the event group
           * @type String 
           */
         "description": "A new competition",
