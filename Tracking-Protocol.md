@@ -12,7 +12,7 @@ Commands
 ### `eventgroups` command ###
 This command is used to get a list of the available groups of events on the server.
 
-An "Event group" can for example be used to represent a competition, where each competition day is an event. 
+An "Event Group" can for example be used to represent a competition, where each competition day is an event. 
  
 The Viewer application will call this when the user opens the events browser. When an event group
 is selected, the Viewer will use the Event command to get more detailed information for a selected event. 
