@@ -45,9 +45,9 @@ The list of event groups should be presented as a JSON-array as in the example b
         "events": [
             {
                 /** Event id. 
-                  * @type Integer
+                  * @type String
                   */ 
-                "id": 1,
+                "id": "1",
                 /** Task start time
                   * @type Integer
                   * Format is Unix Time (seconds).
@@ -66,11 +66,11 @@ The list of event groups should be presented as a JSON-array as in the example b
         "bannnerUrl": "",
         "events": [
             {
-                "id": 3,
+                "id": "3",
                 "startOpenTs": 1420286400
             },
             {
-                "id": 4,
+                "id": "4",
                 "startOpenTs": 1420286400 
             }
         ]
@@ -84,7 +84,7 @@ This command is used to get information about a given tracking event
 **Usage**
 `host.url/event?eventid=<eventId>`
 
-`eventId` is an unique integer ID. An event is defined as a single competition day.
+`eventId` is an unique string ID. An event is defined as a single competition day.
 The request should return a JSON document describing the event, structured
 like in the example below.
 
@@ -235,11 +235,12 @@ This event description consists of a section with information about the event it
 
     "tracks": [
         {
-            /** Track ID. Unique integer ID for this track (flight)
-              * @type Integer
+            /** Track ID. Unique string ID for this track (flight)
+              * @type String
               * Note that the track ID must be unique for the whole server, not just the particular event.
+              * Think of it as a unique IGC log filename. 
               */
-            "trackId": 146574,
+            "trackId": "146574",
 
             /** Pilot's name
               * @type String
@@ -299,7 +300,7 @@ This event description consists of a section with information about the event it
             ],
         },
         {
-            "trackId": 25364,
+            "trackId": "25364",
             "3dModel": "ventus2",
             "aircraft": "Unknown",
             "competitionId": "",
@@ -347,9 +348,9 @@ The trackpoint request should return JSON like in the example below.
 ```javascript
 {
     /** The track ID which much match the trackID in the URL request.
-      * @type Integer
+      * @type String
       */
-    "trackId": 1,
+    "trackId": "1",
 
     /** Live data indicator
       * @type Bool
