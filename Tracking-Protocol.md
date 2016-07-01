@@ -119,6 +119,10 @@ This event description consists of a section with information about the event it
       */
     "task": {
 
+        /** Task name
+          * @type String
+        "taskName": "Final"
+
         /** Task type
           * @type String
           * Currently only "SailplaneGrandPrix" is supported.
