@@ -121,6 +121,7 @@ This event description consists of a section with information about the event it
 
         /** Task name
           * @type String
+          */
         "taskName": "Final"
 
         /** Task type
