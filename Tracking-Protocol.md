@@ -334,7 +334,7 @@ be kept separate.
 
 **Usage**
 
-`host.url/trackpoints?trackid=<trackId>&begin=1282834064`
+`host.url/trackpoints?trackid=<trackId>&eventid=<eventId>&begin=1282834064`
 
   * `trackid` is the unique track ID given for each track in an event.
   * `begin` is optional and indicates that each trackpoint returned must have
