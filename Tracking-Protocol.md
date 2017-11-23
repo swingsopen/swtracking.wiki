@@ -209,7 +209,16 @@ This event description consists of a section with information about the event it
                   * Default value is 1.0/2.5² (0.16)
                   * Describes the cone inclination. Only for CIVL GAP scoring (paragliding) with observationZone = "Cone".
                   */
-                "coneIncline": 0.16
+                "coneIncline": 0.16,
+
+                /** Optional: Image texture
+                  * @type String
+                  * Default value is empty.
+                  * Contains a URL (either http or file pointing to local disk) with an image
+                  * that is mapped onto the turnpoint 3D graphic. This can typically be a sponsor 
+                  * logo or similar.
+                  */
+                "texture": "http://mycompany/logo.png"
             },
             {
                 "latitude": 46.404116662343341,
